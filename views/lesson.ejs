@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Line Learning App - Lesson <%= lesson.id %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="lesson-panel">
+      <h1>Lesson <%= lesson.id %>: <%= lesson.title %></h1>
+      <div class="commands">
+        <% lesson.commands.forEach(command => { %>
+          <div class="command-item">
+            <h3><%= command.name %></h3>
+            <p><%= command.description %></p>
+            <div class="example">
+              <strong>Example:</strong> <code><%= command.example %></code>
+            </div>
+            <% if (command.output) { %>
+              <div class="output">
+                <strong>Output:</strong> <pre><%= command.output %></pre>
+              </div>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+      <% if (isLastLesson) { %>
+        <div class="completion-message">
+          <h2>🎉 All lessons completed!</h2>
+          <p>Congratulations! You've learned the basics of command line usage.</p>
+        </div>
+      <% } else { %>
+        <a href="/lesson/<%= nextLessonId %>" class="next-button">Next ➜</a>
+      <% } %>
+    </div>
+    <div class="terminal-panel">
+      <div class="terminal-header">
+        <span>Terminal Simulator</span>
+      </div>
+      <div class="terminal" id="terminal">
+        <div class="terminal-output" id="terminal-output">
+          <div>Welcome to the Command Line Learning Terminal!</div>
+          <div>Type a command and press Enter to simulate execution.</div>
+          <div class="prompt">$ </div>
+        </div>
+        <input type="text" id="terminal-input" placeholder="Type your command here..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
